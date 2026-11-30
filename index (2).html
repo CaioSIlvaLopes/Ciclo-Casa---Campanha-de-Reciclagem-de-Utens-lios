@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pequenos Recicladores, Grandes Transformações — Grupo 10</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#163322',
+              900: '#1e462f',
+              800: '#25563a',
+            },
+            leaf: {
+              700: '#236327',
+              600: '#2e7d32',
+              500: '#43a047',
+              400: '#66bb6a',
+              100: '#e2f2e4',
+              50: '#f1f8f2',
+            },
+            canvas: {
+              light: '#f4f7f4',
+              warm: '#edf3ed',
+            },
+            slateink: {
+              900: '#1b261f',
+              600: '#54645a',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -10px rgba(22, 51, 34, 0.14)',
+            'card': '0 4px 20px -4px rgba(22, 51, 34, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .impact-pattern {
+      background-color: #163322;
+      background-image:
+        radial-gradient(circle at 18% 50%, rgba(46, 125, 50, 0.34) 0%, transparent 50%),
+        radial-gradient(circle at 82% 28%, rgba(102, 187, 106, 0.20) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(22, 51, 34, 0.96) 0%, rgba(30, 70, 47, 0.92) 100%);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    /* Estilização dos cards selecionáveis no formulário */
+    .choice-card input:checked + .choice-box {
+      border-color: #2e7d32;
+      background-color: #f1f8f2;
+      box-shadow: 0 0 0 1px #2e7d32;
+    }
+    .choice-card input:checked + .choice-box .choice-indicator {
+      border-color: #2e7d32;
+      background-color: #2e7d32;
+    }
+    .choice-card input:checked + .choice-box .choice-indicator::after {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-slateink-900 bg-canvas-light antialiased selection:bg-leaf-600 selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: SITE PRINCIPAL (#inicio)                                      -->
+  <!-- ===================================================================== -->
+  <div id="homeView">
+
+    <!-- 1. TOP BAR -->
+    <div class="bg-forest-950 text-white/90 text-xs py-2.5 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-y-2 gap-x-6">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="sprout" class="w-3.5 h-3.5 text-leaf-400"></i>
+            <span>Extensão Universitária • Educação Ambiental</span>
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-1.5">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-leaf-400"></i>
+            <span>Atividade Integradora 7 • Grupo 10</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5 font-medium text-white">
+          <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-leaf-400"></i>
+          <span>Para crianças de 4 a 12 anos e suas famílias</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. NAVBAR FIXA -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Logo -->
+          <a href="#inicio" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-leaf-600 flex items-center justify-center text-white shadow-sm group-hover:bg-forest-950 transition-colors">
+              <i data-lucide="recycle" class="w-6 h-6"></i>
+            </div>
+            <div class="flex flex-col leading-tight">
+              <span class="font-serif font-bold text-base sm:text-lg text-forest-950 tracking-tight">Pequenos Recicladores</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-leaf-600 -mt-0.5">Grupo 10</span>
+            </div>
+          </a>
+
+          <!-- Links Desktop -->
+          <nav class="hidden lg:flex items-center gap-6" aria-label="Navegação principal">
+            <a href="#inicio" class="text-sm font-semibold text-leaf-600 border-b-2 border-leaf-600 pb-1 transition-colors">Início</a>
+            <a href="#tres-rs" class="text-sm font-medium text-slateink-600 hover:text-leaf-600 pb-1 border-b-2 border-transparent hover:border-leaf-500/40 transition-all">Os 3 Rs</a>
+            <a href="#aprender-brincando" class="text-sm font-medium text-slateink-600 hover:text-leaf-600 pb-1 border-b-2 border-transparent hover:border-leaf-500/40 transition-all">Aprender Brincando</a>
+            <a href="#lixeiras" class="text-sm font-medium text-slateink-600 hover:text-leaf-600 pb-1 border-b-2 border-transparent hover:border-leaf-500/40 transition-all">Lixeiras</a>
+            <a href="#impacto" class="text-sm font-medium text-slateink-600 hover:text-leaf-600 pb-1 border-b-2 border-transparent hover:border-leaf-500/40 transition-all">Impacto</a>
+            <button type="button" onclick="goToForm()" class="text-sm font-semibold text-leaf-600 hover:text-forest-950 pb-1 border-b-2 border-transparent hover:border-leaf-600 transition-all">
+              Formulário
+            </button>
+          </nav>
+
+          <!-- Controles Direita -->
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="goToForm()"
+              class="hidden sm:inline-flex items-center gap-2 bg-leaf-600 hover:bg-forest-950 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:shadow transition-all"
+            >
+              <span>Responder Formulário</span>
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            </button>
+
+            <button
+              id="mobileMenuBtn"
+              type="button"
+              class="lg:hidden p-2.5 rounded-lg text-slateink-900 hover:bg-gray-100 transition-colors"
+              aria-label="Abrir menu"
+              aria-expanded="false"
+            >
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+        <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-leaf-600 bg-leaf-50">Início</a>
+        <a href="#tres-rs" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateink-600 hover:bg-gray-50">Os 3 Rs</a>
+        <a href="#aprender-brincando" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateink-600 hover:bg-gray-50">Aprender Brincando</a>
+        <a href="#lixeiras" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateink-600 hover:bg-gray-50">Lixeiras</a>
+        <a href="#impacto" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slateink-600 hover:bg-gray-50">Impacto</a>
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="goToForm()"
+            class="mobile-nav-link flex items-center justify-center gap-2 w-full bg-leaf-600 hover:bg-forest-950 text-white text-sm font-semibold px-5 py-3 rounded-lg"
+          >
+            <span>Responder Formulário</span>
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 3. HERO SECTION -->
+      <section id="inicio" class="relative bg-forest-950 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1920&q=80"
+            alt="Mãos cuidando de uma muda simbolizando educação ambiental infantil"
+            class="w-full h-full object-cover object-center opacity-45"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-forest-950/95 via-forest-900/85 to-forest-950/55"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-28 lg:pt-20 lg:pb-36">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+            <!-- Coluna Esquerda -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-leaf-100">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-leaf-400"></i>
+                <span>Campanha de Educação Ambiental Infantil</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.12] tracking-tight">
+                Pequenos recicladores,<br />
+                <span class="text-leaf-400">grandes transformações</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-gray-200 max-w-xl leading-relaxed">
+                A educação ambiental começa nas pequenas atitudes do dia a dia. Ensinando crianças de 4 a 12 anos e suas famílias a reduzir, reutilizar e reciclar.
+              </p>
+
+              <!-- Botões Hero -->
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <button
+                  type="button"
+                  onclick="goToForm()"
+                  class="inline-flex items-center justify-center gap-2 bg-leaf-600 hover:bg-leaf-500 text-white font-semibold px-6 py-3.5 rounded-lg shadow-md hover:shadow-lg transition-all text-sm sm:text-base"
+                >
+                  <span>Responder Formulário</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <a
+                  href="#aprender-brincando"
+                  class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-forest-950 font-semibold px-6 py-3.5 rounded-lg shadow-md transition-all text-sm sm:text-base"
+                >
+                  <span>Aprender Brincando</span>
+                  <i data-lucide="puzzle" class="w-4 h-4 text-leaf-600"></i>
+                </a>
+              </div>
+
+              <!-- Etapas da Atividade -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 max-w-xl">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2.5">
+                  <span class="block text-[10px] uppercase tracking-wider text-leaf-400 font-bold">01. Questionário</span>
+                  <span class="text-xs text-gray-200">Perguntas simples</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2.5">
+                  <span class="block text-[10px] uppercase tracking-wider text-leaf-400 font-bold">02. Famílias</span>
+                  <span class="text-xs text-gray-200">Apoio dos pais</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2.5">
+                  <span class="block text-[10px] uppercase tracking-wider text-leaf-400 font-bold">03. Diagnóstico</span>
+                  <span class="text-xs text-gray-200">Analisar hábitos</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2.5">
+                  <span class="block text-[10px] uppercase tracking-wider text-leaf-400 font-bold">04. Campanha</span>
+                  <span class="text-xs text-gray-200">Aprender na prática</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Card Interativo Desafio da Família -->
+            <div class="lg:col-span-5 lg:justify-self-end w-full max-w-md">
+              <div class="bg-white text-slateink-900 rounded-2xl p-6 sm:p-7 shadow-2xl border border-gray-100">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-leaf-600 mb-1.5">
+                  <i data-lucide="trophy" class="w-4 h-4"></i>
+                  <span>Desafio da Família</span>
+                </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest-950 leading-snug">
+                  Quantos itens vocês vão separar esta semana?
+                </h2>
+                <p class="text-sm text-slateink-600 mt-1.5">
+                  Escolha uma meta semanal de garrafas, caixas, tampinhas ou rolos de papel para reciclar ou reutilizar em casa:
+                </p>
+
+                <!-- Seletor de itens/semana -->
+                <div class="grid grid-cols-4 gap-2 mt-5" id="challengeOptions" role="radiogroup" aria-label="Meta semanal da família">
+                  <button type="button" data-items="5" class="challenge-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold border border-gray-200 text-slateink-900 hover:border-leaf-600 transition-all">
+                    5 itens
+                  </button>
+                  <button type="button" data-items="10" class="challenge-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold border bg-leaf-600 text-white border-leaf-600 shadow-sm transition-all">
+                    10 itens
+                  </button>
+                  <button type="button" data-items="20" class="challenge-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold border border-gray-200 text-slateink-900 hover:border-leaf-600 transition-all">
+                    20 itens
+                  </button>
+                  <button type="button" data-items="30" class="challenge-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold border border-gray-200 text-slateink-900 hover:border-leaf-600 transition-all">
+                    30 itens
+                  </button>
+                </div>
+
+                <!-- Resultado do Desafio -->
+                <div class="mt-4 bg-leaf-50 border border-leaf-100 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                  <div class="text-center flex-1 border-r border-leaf-600/20 pr-2">
+                    <span class="block text-xs text-slateink-600">Em 1 mês</span>
+                    <strong id="challengeMonth" class="text-base sm:text-lg font-bold text-forest-950">40 itens</strong>
+                  </div>
+                  <div class="text-center flex-1 pl-2">
+                    <span class="block text-xs text-slateink-600">Em 1 ano</span>
+                    <strong id="challengeYear" class="text-base sm:text-lg font-bold text-leaf-600">520 itens</strong>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="acceptFamilyChallenge()"
+                  class="mt-5 w-full bg-leaf-600 hover:bg-forest-950 text-white font-semibold py-3.5 px-4 rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+                >
+                  <span>Aceitar desafio e responder pesquisa</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+
+                <p class="mt-3 text-center text-xs text-slateink-600">
+                  8 perguntas rápidas • Com apoio dos pais ou responsáveis
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BARRA FLUTUANTE DE ACESSO RÁPIDO AO FORMULÁRIO -->
+      <section class="relative z-20 -mt-14 sm:-mt-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-soft border border-gray-100 p-5 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-leaf-600">
+                <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+                <span>Formulário para as Famílias</span>
+              </span>
+              <h2 class="font-serif text-xl font-bold text-forest-950">
+                Selecione a idade da criança para começar
+              </h2>
+              <p class="text-xs text-slateink-600">
+                A faixa etária já vai pré-selecionada na pergunta 1 do questionário.
+              </p>
+            </div>
+
+            <form id="quickStartForm" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <label for="quickAgeSelect" class="sr-only">Faixa etária da criança</label>
+              <select
+                id="quickAgeSelect"
+                class="rounded-xl border border-gray-200 bg-canvas-light px-4 py-3 text-sm font-semibold text-forest-950 focus:border-leaf-600 focus:ring-2 focus:ring-leaf-600/20 outline-none"
+              >
+                <option value="4 a 6 anos">4 a 6 anos</option>
+                <option value="7 a 9 anos" selected>7 a 9 anos</option>
+                <option value="10 a 12 anos">10 a 12 anos</option>
+              </select>
+              <button
+                type="submit"
+                class="bg-leaf-600 hover:bg-forest-950 text-white font-semibold px-6 py-3 rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm whitespace-nowrap"
+              >
+                <span>Iniciar Questionário</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SEÇÃO: OS TRÊS RS -->
+      <section id="tres-rs" class="py-20 lg:py-24 bg-canvas-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-leaf-600 mb-2">
+              Base da Educação Ambiental
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950">
+              Os Três Rs
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slateink-600 leading-relaxed">
+              Três atitudes simples para crianças e famílias cuidarem do planeta todos os dias.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- 01 REDUZIR -->
+            <article class="bg-white rounded-2xl p-7 shadow-card hover:shadow-soft transition-all border border-gray-100 flex flex-col">
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-leaf-100 text-leaf-600 flex items-center justify-center">
+                  <i data-lucide="minimize-2" class="w-6 h-6"></i>
+                </div>
+                <span class="font-serif text-3xl font-bold text-leaf-600/25">01</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-forest-950">Reduzir</h3>
+              <p class="mt-3 text-sm text-slateink-600 leading-relaxed flex-1">
+                Evitar desperdício e consumir apenas o necessário no dia a dia, diminuindo a quantidade de lixo gerado em casa e na escola.
+              </p>
+              <div class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-leaf-600 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Ex: usar garrafinha reutilizável</span>
+              </div>
+            </article>
+
+            <!-- 02 REUTILIZAR -->
+            <article class="bg-white rounded-2xl p-7 shadow-card hover:shadow-soft transition-all border border-gray-100 flex flex-col">
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                  <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                </div>
+                <span class="font-serif text-3xl font-bold text-amber-500/25">02</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-forest-950">Reutilizar</h3>
+              <p class="mt-3 text-sm text-slateink-600 leading-relaxed flex-1">
+                Dar uma nova função a objetos que seriam descartados, usando a criatividade para transformar embalagens em brinquedos e itens úteis.
+              </p>
+              <div class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-amber-600 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Ex: criar porta-lápis e vasos</span>
+              </div>
+            </article>
+
+            <!-- 03 RECICLAR -->
+            <article class="bg-white rounded-2xl p-7 shadow-card hover:shadow-soft transition-all border border-gray-100 flex flex-col">
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <i data-lucide="recycle" class="w-6 h-6"></i>
+                </div>
+                <span class="font-serif text-3xl font-bold text-emerald-600/25">03</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-forest-950">Reciclar</h3>
+              <p class="mt-3 text-sm text-slateink-600 leading-relaxed flex-1">
+                Separar os materiais corretamente para que sejam transformados em novos produtos, economizando água, energia e recursos naturais.
+              </p>
+              <div class="mt-5 pt-4 border-t border-gray-100 text-xs font-semibold text-emerald-700 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Ex: separar papel, plástico, vidro e metal</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SEÇÃO: APRENDER BRINCANDO -->
+      <section id="aprender-brincando" class="py-20 lg:py-24 bg-canvas-warm border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-leaf-600 mb-2">
+              Oficina em Casa
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950">
+              Aprender Brincando
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slateink-600 leading-relaxed">
+              Ideias práticas de reaproveitamento com materiais do cotidiano. Clique em cada atividade para ver o passo a passo.
+            </p>
+          </div>
+
+          <!-- 4 Cards Interativos -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1: Garrafa PET -->
+            <article class="bg-white rounded-2xl shadow-card hover:shadow-soft transition-all duration-300 overflow-hidden flex flex-col group border border-gray-100">
+              <div class="relative h-44 bg-leaf-100 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80"
+                  alt="Garrafa PET transformada em vaso de plantas"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/600x400/2e7d32/ffffff?text=Garrafa+PET'"
+                />
+                <span class="absolute top-3 left-3 bg-forest-950/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">01</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <h3 class="font-serif text-lg font-bold text-forest-950">Garrafa PET</h3>
+                <p class="mt-2 text-sm text-slateink-600 leading-relaxed flex-1">
+                  Transformar em um vaso de plantas divertido para cuidar de temperos ou flores.
+                </p>
+                <button type="button" onclick="openActivityModal('pet')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-leaf-600 hover:text-forest-950">
+                  <span>Ver passo a passo</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2: Rolo de papel -->
+            <article class="bg-white rounded-2xl shadow-card hover:shadow-soft transition-all duration-300 overflow-hidden flex flex-col group border border-gray-100">
+              <div class="relative h-44 bg-amber-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=600&q=80"
+                  alt="Rolo de papel transformado em porta-lápis"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/600x400/d97706/ffffff?text=Rolo+de+Papel'"
+                />
+                <span class="absolute top-3 left-3 bg-forest-950/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">02</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <h3 class="font-serif text-lg font-bold text-forest-950">Rolo de papel</h3>
+                <p class="mt-2 text-sm text-slateink-600 leading-relaxed flex-1">
+                  Criar um porta-lápis colorido e personalizado para organizar a mesa de estudos.
+                </p>
+                <button type="button" onclick="openActivityModal('rolo')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-leaf-600 hover:text-forest-950">
+                  <span>Ver passo a passo</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 3: Caixa de papelão -->
+            <article class="bg-white rounded-2xl shadow-card hover:shadow-soft transition-all duration-300 overflow-hidden flex flex-col group border border-gray-100">
+              <div class="relative h-44 bg-sky-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=600&q=80"
+                  alt="Caixa de papelão para montar carrinho ou casinha"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Caixa+de+Papelao'"
+                />
+                <span class="absolute top-3 left-3 bg-forest-950/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">03</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <h3 class="font-serif text-lg font-bold text-forest-950">Caixa de papelão</h3>
+                <p class="mt-2 text-sm text-slateink-600 leading-relaxed flex-1">
+                  Montar um carrinho ou uma casinha criativa para estimular a imaginação.
+                </p>
+                <button type="button" onclick="openActivityModal('caixa')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-leaf-600 hover:text-forest-950">
+                  <span>Ver passo a passo</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 4: Tampinhas -->
+            <article class="bg-white rounded-2xl shadow-card hover:shadow-soft transition-all duration-300 overflow-hidden flex flex-col group border border-gray-100">
+              <div class="relative h-44 bg-rose-50 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=600&q=80"
+                  alt="Tampinhas plásticas para criar jogo da velha"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/600x400/e11d48/ffffff?text=Tampinhas'"
+                />
+                <span class="absolute top-3 left-3 bg-forest-950/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">04</span>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <h3 class="font-serif text-lg font-bold text-forest-950">Tampinhas</h3>
+                <p class="mt-2 text-sm text-slateink-600 leading-relaxed flex-1">
+                  Criar um jogo da velha sustentável para brincar com amigos e familiares.
+                </p>
+                <button type="button" onclick="openActivityModal('tampinhas')" class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-leaf-600 hover:text-forest-950">
+                  <span>Ver passo a passo</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <p class="mt-8 text-center text-xs sm:text-sm font-medium text-forest-950 bg-white/80 border border-leaf-600/20 rounded-xl py-3 px-4 max-w-xl mx-auto flex items-center justify-center gap-2">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <span>Realizar atividades com supervisão de um adulto.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 7. SEÇÃO INTERATIVA: CORES DAS LIXEIRAS DE COLETA SELETIVA -->
+      <section id="lixeiras" class="py-20 lg:py-24 bg-canvas-light">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-leaf-600 mb-2">
+              Guia Interativo
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950">
+              Cores das Lixeiras de Coleta Seletiva
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slateink-600">
+              Clique em cada lixeira abaixo para descobrir o que vai dentro dela!
+            </p>
+          </div>
+
+          <!-- Botões das 5 Lixeiras -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4" id="binButtons">
+            <button type="button" onclick="selectBin('azul')" data-bin="azul" class="bin-btn rounded-2xl p-4 bg-blue-600 text-white shadow-md hover:scale-[1.03] transition-all text-center ring-4 ring-blue-600/30">
+              <i data-lucide="trash-2" class="w-7 h-7 mx-auto mb-2"></i>
+              <span class="block font-bold text-sm">Azul</span>
+              <span class="block text-[11px] text-white/90">Papel</span>
+            </button>
+
+            <button type="button" onclick="selectBin('vermelho')" data-bin="vermelho" class="bin-btn rounded-2xl p-4 bg-red-600 text-white shadow-card hover:scale-[1.03] transition-all text-center opacity-85 hover:opacity-100">
+              <i data-lucide="trash-2" class="w-7 h-7 mx-auto mb-2"></i>
+              <span class="block font-bold text-sm">Vermelho</span>
+              <span class="block text-[11px] text-white/90">Plástico</span>
+            </button>
+
+            <button type="button" onclick="selectBin('verde')" data-bin="verde" class="bin-btn rounded-2xl p-4 bg-green-600 text-white shadow-card hover:scale-[1.03] transition-all text-center opacity-85 hover:opacity-100">
+              <i data-lucide="trash-2" class="w-7 h-7 mx-auto mb-2"></i>
+              <span class="block font-bold text-sm">Verde</span>
+              <span class="block text-[11px] text-white/90">Vidro</span>
+            </button>
+
+            <button type="button" onclick="selectBin('amarelo')" data-bin="amarelo" class="bin-btn rounded-2xl p-4 bg-amber-400 text-forest-950 shadow-card hover:scale-[1.03] transition-all text-center opacity-85 hover:opacity-100">
+              <i data-lucide="trash-2" class="w-7 h-7 mx-auto mb-2"></i>
+              <span class="block font-bold text-sm">Amarelo</span>
+              <span class="block text-[11px] text-forest-950/80">Metal</span>
+            </button>
+
+            <button type="button" onclick="selectBin('marrom')" data-bin="marrom" class="bin-btn col-span-2 sm:col-span-1 rounded-2xl p-4 bg-amber-900 text-white shadow-card hover:scale-[1.03] transition-all text-center opacity-85 hover:opacity-100">
+              <i data-lucide="trash-2" class="w-7 h-7 mx-auto mb-2"></i>
+              <span class="block font-bold text-sm">Marrom</span>
+              <span class="block text-[11px] text-white/90">Orgânico</span>
+            </button>
+          </div>
+
+          <!-- Painel Explicativo Dinâmico -->
+          <div id="binDetailCard" class="mt-6 bg-white rounded-2xl p-6 sm:p-8 shadow-soft border border-gray-100 animate-fade-in">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FAIXA ESCURA: IMPACTO ESPERADO -->
+      <section id="impacto" class="impact-pattern py-18 py-20 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-leaf-400 mb-2">
+              Transformação Real
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold">
+              Impacto Esperado
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-base text-gray-300">
+              A criança aprende e compartilha o conhecimento com a família e toda a comunidade.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-7 text-center space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-full bg-leaf-600/40 text-leaf-400 flex items-center justify-center">
+                <i data-lucide="smile" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold">01. Crianças</h3>
+              <p class="text-sm text-gray-200 leading-relaxed">
+                Desenvolver responsabilidade ambiental desde cedo por meio de exemplos simples e atividades lúdicas.
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-7 text-center space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-full bg-leaf-600/40 text-leaf-400 flex items-center justify-center">
+                <i data-lucide="home" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold">02. Famílias</h3>
+              <p class="text-sm text-gray-200 leading-relaxed">
+                Incentivar a separação correta e o reaproveitamento de materiais recicláveis na rotina de casa.
+              </p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-7 text-center space-y-3">
+              <div class="w-12 h-12 mx-auto rounded-full bg-leaf-600/40 text-leaf-400 flex items-center justify-center">
+                <i data-lucide="globe-2" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold">03. Comunidade</h3>
+              <p class="text-sm text-gray-200 leading-relaxed">
+                Estimular hábitos sustentáveis e reduzir descartes inadequados no bairro e na cidade.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-12 text-center">
+            <button
+              type="button"
+              onclick="goToForm()"
+              class="inline-flex items-center gap-2 bg-leaf-600 hover:bg-leaf-500 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition-all text-sm sm:text-base"
+            >
+              <span>Participar da Pesquisa das Famílias</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. RODAPÉ -->
+    <footer class="bg-forest-950 text-gray-300 pt-14 pb-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+          <div class="md:col-span-5 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-leaf-600 flex items-center justify-center text-white">
+                <i data-lucide="recycle" class="w-5 h-5"></i>
+              </div>
+              <div class="leading-tight">
+                <span class="block font-serif font-bold text-base text-white">Pequenos Recicladores</span>
+                <span class="block text-[11px] font-semibold text-leaf-400 uppercase tracking-wider">Atividade Integradora 7 • Grupo 10</span>
+              </div>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed max-w-md">
+              Extensão Universitária — Educação Ambiental. Projeto voltado à conscientização ambiental infantil e engajamento das famílias.
+            </p>
+            <p class="font-serif italic text-sm text-leaf-400 pt-1">
+              “Educar hoje para transformar o amanhã. Reciclar é cuidar do futuro!”
+            </p>
+          </div>
+
+          <div class="md:col-span-4 space-y-2.5">
+            <h3 class="text-sm font-semibold text-white">Integrantes — Grupo 10</h3>
+            <ul class="space-y-1.5 text-xs text-gray-400">
+              <li>• Maria Fernanda Reis de Barros</li>
+              <li>• Caio Silva Lopes</li>
+              <li>• Felipe da Silva Fagundes</li>
+              <li>• Pedro Mayerhofer Pinheiro Antas</li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <h3 class="text-sm font-semibold text-white">Navegação</h3>
+            <ul class="space-y-2 text-xs">
+              <li><a href="#inicio" class="hover:text-leaf-400 transition-colors">Início</a></li>
+              <li><a href="#tres-rs" class="hover:text-leaf-400 transition-colors">Os Três Rs</a></li>
+              <li><a href="#aprender-brincando" class="hover:text-leaf-400 transition-colors">Aprender Brincando</a></li>
+              <li><a href="#lixeiras" class="hover:text-leaf-400 transition-colors">Cores das Lixeiras</a></li>
+              <li><button type="button" onclick="goToForm()" class="text-leaf-400 font-semibold hover:underline">Responder Formulário</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+          <p>© 2026 Pequenos Recicladores • Grupo 10 — Extensão Universitária em Educação Ambiental.</p>
+          <p>Reciclar é cuidar do futuro!</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: FORMULÁRIO PARA AS FAMÍLIAS (#formulario)                     -->
+  <!-- ===================================================================== -->
+  <div id="formView" class="hidden min-h-screen bg-canvas-light flex flex-col">
+    <!-- Barra Superior Limpa -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <button type="button" onclick="goToHome()" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-leaf-600 flex items-center justify-center text-white shadow-sm group-hover:bg-forest-950 transition-colors">
+            <i data-lucide="recycle" class="w-5 h-5"></i>
+          </div>
+          <span class="font-serif font-bold text-base text-forest-950">Pequenos Recicladores <span class="text-leaf-600">• Grupo 10</span></span>
+        </button>
+
+        <button
+          type="button"
+          onclick="goToHome()"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slateink-600 hover:text-forest-950 bg-gray-100 hover:bg-gray-200/80 px-4 py-2 rounded-lg transition-colors"
+        >
+          <span>← Voltar para o site</span>
+        </button>
+      </div>
+
+      <!-- Barra de Progresso em Tempo Real -->
+      <div class="bg-gray-100 h-1.5 w-full overflow-hidden">
+        <div id="formProgressBar" class="bg-leaf-600 h-full w-0 transition-all duration-300"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-8 sm:py-12 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+
+        <!-- CONTAINER DO FORMULÁRIO -->
+        <div id="formQuestionsContainer" class="space-y-6 animate-fade-in">
+
+          <!-- Cabeçalho do Formulário (Grupo 10) -->
+          <div class="bg-white rounded-2xl shadow-card border border-gray-100 overflow-hidden">
+            <div class="h-2.5 bg-gradient-to-r from-forest-950 via-leaf-600 to-leaf-400"></div>
+            <div class="p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-leaf-600 bg-leaf-50 px-3 py-1 rounded-full">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>PESQUISA DE CONSCIENTIZAÇÃO • GRUPO 10</span>
+                </span>
+                <span id="progressText" class="text-xs font-semibold text-slateink-600">0% preenchido (0/8)</span>
+              </div>
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950 leading-tight">
+                Pequenos recicladores, grandes transformações
+              </h1>
+              <p class="mt-2.5 text-sm text-slateink-600 leading-relaxed">
+                Somos estudantes do Grupo 10 e estamos desenvolvendo uma campanha de conscientização ambiental infantil. Pedimos aos responsáveis que auxiliem as crianças no preenchimento.
+              </p>
+            </div>
+          </div>
+
+          <form id="awarenessForm" novalidate class="space-y-5">
+
+            <!-- Pergunta 1 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                1. Qual é a sua idade? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="idade" value="4 a 6 anos" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">4 a 6 anos</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="idade" value="7 a 9 anos" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">7 a 9 anos</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="idade" value="10 a 12 anos" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">10 a 12 anos</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 2 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                2. Você sabe o que é conscientização ambiental? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="conscientizacao" value="Sim" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Sim</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="conscientizacao" value="Mais ou menos" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Mais ou menos</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="conscientizacao" value="Não" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Não</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 3 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                3. Você sabe o que é reciclagem? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="reciclagem" value="Sim" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Sim</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="reciclagem" value="Mais ou menos" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Mais ou menos</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="reciclagem" value="Não" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Não</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 4 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                4. Na sua casa, vocês separam o lixo reciclável do lixo comum? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="separaLixo" value="Sempre" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Sempre</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="separaLixo" value="Às vezes" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Às vezes</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="separaLixo" value="Nunca" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Nunca</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 5 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                5. Você conhece as cores das lixeiras de coleta seletiva? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="coresLixeiras" value="Todas" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Todas</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="coresLixeiras" value="Algumas" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Algumas</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="coresLixeiras" value="Nenhuma" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Nenhuma</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 6 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                6. Você já transformou algum material descartável em brinquedo ou outro objeto? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="transformouObjeto" value="Sim" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Sim</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="transformouObjeto" value="Não" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Não</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 7 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                7. Onde você mais aprende sobre reciclagem? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="ondeAprende" value="Na escola" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Na escola</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="ondeAprende" value="Em casa" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Em casa</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="ondeAprende" value="Na internet" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Na internet</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="ondeAprende" value="Não aprendo" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Não aprendo</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pergunta 8 -->
+            <div class="bg-white rounded-2xl shadow-card border border-gray-100 p-6 sm:p-7">
+              <p class="text-sm sm:text-base font-semibold text-forest-950 mb-4">
+                8. Você gostaria de aprender a transformar materiais recicláveis em brinquedos e objetos úteis? <span class="text-rose-500">*</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="querAprender" value="Sim" required class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Sim</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="querAprender" value="Talvez" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Talvez</span>
+                  </div>
+                </label>
+                <label class="choice-card cursor-pointer">
+                  <input type="radio" name="querAprender" value="Não" class="sr-only" />
+                  <div class="choice-box rounded-xl border border-gray-200 p-3.5 flex items-center gap-3 hover:border-leaf-500 transition-all">
+                    <span class="choice-indicator w-4 h-4 rounded-full border-2 border-gray-300 shrink-0 relative after:content-[''] after:absolute after:inset-1 after:rounded-full after:bg-white after:opacity-0"></span>
+                    <span class="text-sm font-medium text-slateink-900">Não</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+              <button
+                type="button"
+                onclick="goToHome()"
+                class="w-full sm:w-auto text-sm font-semibold text-slateink-600 hover:text-forest-950 px-5 py-3 rounded-xl transition-colors"
+              >
+                Cancelar e voltar
+              </button>
+              <button
+                id="submitFormBtn"
+                type="submit"
+                class="w-full sm:w-auto bg-leaf-600 hover:bg-forest-900 text-white font-semibold px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+              >
+                <span>Enviar respostas</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TELA DE CONFIRMAÇÃO DO FORMULÁRIO                               -->
+        <!-- =============================================================== -->
+        <div id="formResultView" class="hidden space-y-6 animate-fade-in">
+          <div class="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden">
+            <div class="bg-forest-950 text-white p-6 sm:p-8 text-center">
+              <div class="w-14 h-14 mx-auto rounded-full bg-leaf-500/25 border border-leaf-400/40 text-leaf-300 flex items-center justify-center mb-4">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-leaf-500/25 border border-leaf-400/40 text-leaf-100 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                Respostas registradas • Grupo 10
+              </span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-4">
+                Obrigado pela sua participação!
+              </h2>
+              <p class="text-sm text-gray-300 mt-2 max-w-lg mx-auto">
+                Sua contribuição ajuda o Grupo 10 a construir ações educativas mais divertidas e eficientes para as crianças e famílias.
+              </p>
+            </div>
+
+            <!-- Resumo das Respostas Enviadas -->
+            <div class="p-6 sm:p-8 space-y-6">
+              <div>
+                <h3 class="font-serif text-xl font-bold text-forest-950 mb-4 flex items-center gap-2">
+                  <i data-lucide="clipboard-check" class="w-5 h-5 text-leaf-600"></i>
+                  <span>Resumo das suas respostas</span>
+                </h3>
+                <div id="answersSummaryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+
+              <!-- Ações Finais -->
+              <div class="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onclick="resetAwarenessForm()"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-leaf-50 hover:bg-leaf-100 text-leaf-600 font-semibold px-6 py-3 rounded-xl transition-colors text-sm"
+                >
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span>Enviar outra resposta</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="goToHome()"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-leaf-600 hover:bg-forest-900 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors text-sm"
+                >
+                  <span>Voltar ao site Ciclo &amp; Casa</span>
+                  <i data-lucide="home" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- CONTAINER DE TOASTS (NOTIFICAÇÕES) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- MODAL: APRENDER BRINCANDO -->
+  <div id="activityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-gray-100 overflow-hidden animate-fade-in">
+      <div class="bg-forest-950 text-white px-6 py-4 flex items-center justify-between gap-4">
+        <h3 id="activityModalTitle" class="font-serif text-lg font-bold">Passo a passo</h3>
+        <button type="button" onclick="closeActivityModal()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors" aria-label="Fechar modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="activityModalBody" class="p-6 space-y-4 text-sm"></div>
+      <div class="px-6 py-4 bg-canvas-light border-t border-gray-100 flex justify-end">
+        <button type="button" onclick="closeActivityModal()" class="bg-leaf-600 hover:bg-forest-950 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition-colors">
+          Entendi!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT COMPLETO                                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    const APPS_SCRIPT_URL = 'COLE_AQUI_SUA_URL_TERMINADA_EM_EXEC';
+
+    // Constantes e referências principais declaradas no topo (evita TDZ)
+    const homeView = document.getElementById('homeView');
+    const formView = document.getElementById('formView');
+    const awarenessForm = document.getElementById('awarenessForm');
+    const formQuestions = [
+      { key: 'idade', label: '1. Qual é a sua idade?' },
+      { key: 'conscientizacao', label: '2. Sabe o que é conscientização ambiental?' },
+      { key: 'reciclagem', label: '3. Sabe o que é reciclagem?' },
+      { key: 'separaLixo', label: '4. Separa o lixo reciclável em casa?' },
+      { key: 'coresLixeiras', label: '5. Conhece as cores das lixeiras?' },
+      { key: 'transformouObjeto', label: '6. Já transformou descartável em objeto?' },
+      { key: 'ondeAprende', label: '7. Onde mais aprende sobre reciclagem?' },
+      { key: 'querAprender', label: '8. Quer aprender a criar brinquedos/objetos?' }
+    ];
+
+    lucide.createIcons();
+
+    /* --------------------------------------------------------------------- */
+    /* 1. NAVEGAÇÃO SPA (#inicio <-> #formulario)                            */
+    /* --------------------------------------------------------------------- */
+    function updateFormProgress() {
+      if (!awarenessForm) return;
+      let filled = 0;
+      formQuestions.forEach(q => {
+        if (awarenessForm.querySelector(`input[name="${q.key}"]:checked`)) filled++;
+      });
+      const pct = Math.round((filled / formQuestions.length) * 100);
+      const progressBar = document.getElementById('formProgressBar');
+      const progressText = document.getElementById('progressText');
+      if (progressBar) progressBar.style.width = `${pct}%`;
+      if (progressText) progressText.textContent = `${pct}% preenchido (${filled}/${formQuestions.length})`;
+    }
+
+    function syncRoute() {
+      if (!homeView || !formView) return;
+      const isForm = window.location.hash === '#formulario';
+      if (isForm) {
+        homeView.classList.add('hidden');
+        formView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        formView.classList.add('hidden');
+        homeView.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function goToForm(preselectedAge = null) {
+      const mobileMenuEl = document.getElementById('mobileMenu');
+      if (mobileMenuEl) mobileMenuEl.classList.add('hidden');
+      if (preselectedAge) {
+        const radio = document.querySelector(`input[name="idade"][value="${preselectedAge}"]`);
+        if (radio) radio.checked = true;
+      }
+      updateFormProgress();
+      if (window.location.hash !== '#formulario') {
+        window.location.hash = '#formulario';
+      } else {
+        syncRoute();
+      }
+    }
+
+    function goToHome() {
+      // Usa hash (#inicio) em vez de history.pushState para evitar SecurityError em ambientes blob:
+      if (window.location.hash !== '#inicio') {
+        window.location.hash = '#inicio';
+      }
+      syncRoute();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', syncRoute);
+    syncRoute();
+
+    /* --------------------------------------------------------------------- */
+    /* 2. TOAST & MENU MOBILE                                                */
+    /* --------------------------------------------------------------------- */
+    function showToast(title, message) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-forest-950 text-white rounded-xl p-4 shadow-2xl border border-leaf-500/40 flex items-start gap-3 animate-fade-in';
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-leaf-600/30 text-leaf-400 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <div class="flex-1 text-xs sm:text-sm">
+          <strong class="block font-semibold text-white">${title}</strong>
+          <span class="text-gray-300 mt-0.5 block">${message}</span>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 4000);
+    }
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      if (link && mobileMenu && mobileMenuBtn) {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    /* --------------------------------------------------------------------- */
+    /* 3. DESAFIO DA FAMÍLIA (HERO) & BARRA RÁPIDA                           */
+    /* --------------------------------------------------------------------- */
+    let selectedWeeklyItems = 10;
+    const challengeBtns = document.querySelectorAll('.challenge-btn');
+
+    challengeBtns.forEach(btn => {
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        challengeBtns.forEach(b => {
+          b.classList.remove('bg-leaf-600', 'text-white', 'border-leaf-600', 'shadow-sm');
+          b.classList.add('border-gray-200', 'text-slateink-900');
+        });
+        btn.classList.add('bg-leaf-600', 'text-white', 'border-leaf-600', 'shadow-sm');
+        btn.classList.remove('border-gray-200', 'text-slateink-900');
+        selectedWeeklyItems = Number(btn.dataset.items);
+        const challengeMonth = document.getElementById('challengeMonth');
+        const challengeYear = document.getElementById('challengeYear');
+        if (challengeMonth) challengeMonth.textContent = `${selectedWeeklyItems * 4} itens`;
+        if (challengeYear) challengeYear.textContent = `${selectedWeeklyItems * 52} itens`;
+      });
+    });
+
+    function acceptFamilyChallenge() {
+      showToast('Desafio aceito! 🌱', `Meta de ${selectedWeeklyItems} itens/semana registrada. Agora responda ao formulário!`);
+      goToForm();
+    }
+
+    const quickStartForm = document.getElementById('quickStartForm');
+    if (quickStartForm) {
+      quickStartForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ageSelect = document.getElementById('quickAgeSelect');
+        goToForm(ageSelect ? ageSelect.value : null);
+      });
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 4. MODAL "APRENDER BRINCANDO"                                         */
+    /* --------------------------------------------------------------------- */
+    const activitiesData = {
+      pet: {
+        title: 'Garrafa PET → Vaso de Plantas',
+        materials: ['1 garrafa PET limpa e seca', 'Tesoura sem ponta (uso com adulto)', 'Tinta guache ou canetinhas', 'Terra e mudinha ou sementes'],
+        steps: [
+          'Com ajuda de um adulto, corte a garrafa PET ao meio.',
+          'Faça pequenos furinhos no fundo para a água escorrer.',
+          'Decore o lado de fora criando carinhas de bichinhos ou desenhos coloridos.',
+          'Coloque terra, plante sua mudinha e regue com carinho!'
+        ]
+      },
+      rolo: {
+        title: 'Rolo de Papel → Porta-Lápis',
+        materials: ['2 ou 3 rolos de papel higiênico ou papel-toalha', '1 pedaço de papelão para a base', 'Cola branca', 'Papéis coloridos ou tintas'],
+        steps: [
+          'Pinte ou encape os rolos de papel com as cores que você mais gosta.',
+          'Recorte um círculo ou quadrado de papelão para servir de fundo.',
+          'Cole os rolos sobre a base de papelão e espere secar bem.',
+          'Pronto! Agora é só organizar lápis, canetinhas e tesoura.'
+        ]
+      },
+      caixa: {
+        title: 'Caixa de Papelão → Carrinho ou Casinha',
+        materials: ['1 caixa de papelão limpa', 'Tampinhas ou círculos de papelão para rodas', 'Fita adesiva e cola', 'Lápis de cor, giz ou tinta'],
+        steps: [
+          'Escolha se a caixa vai virar um carrinho ou uma casinha de brinquedo.',
+          'Com ajuda de um adulto, recorte janelas, portas ou o espaço do volante.',
+          'Cole tampinhas ou rodas de papelão nas laterais se for um carrinho.',
+          'Pinte e decore do seu jeito para começar a brincadeira!'
+        ]
+      },
+      tampinhas: {
+        title: 'Tampinhas → Jogo da Velha',
+        materials: ['10 tampinhas plásticas (5 de cada cor)', '1 pedaço quadrado de papelão', 'Canetinha ou fita colorida'],
+        steps: [
+          'Lave e seque bem as 10 tampinhas de duas cores diferentes.',
+          'Desenhe as linhas do tabuleiro do jogo da velha (#) no papelão.',
+          'Se quiser, desenhe "X" em 5 tampinhas e "O" nas outras 5.',
+          'Chame a família para jogar e aprender reutilizando!'
+        ]
+      }
+    };
+
+    function openActivityModal(key) {
+      const act = activitiesData[key];
+      if (!act) return;
+      document.getElementById('activityModalTitle').textContent = act.title;
+      document.getElementById('activityModalBody').innerHTML = `
+        <div>
+          <h4 class="font-bold text-leaf-600 mb-2">🧰 Materiais necessários</h4>
+          <ul class="list-disc pl-5 space-y-1 text-slateink-600">${act.materials.map(m => `<li>${m}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-forest-950 mb-2">✨ Passo a passo</h4>
+          <ol class="list-decimal pl-5 space-y-1.5 text-slateink-600">${act.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        </div>
+      `;
+      const modal = document.getElementById('activityModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeActivityModal() {
+      const modal = document.getElementById('activityModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const activityModal = document.getElementById('activityModal');
+    if (activityModal) {
+      activityModal.addEventListener('click', (e) => {
+        if (e.target.id === 'activityModal') closeActivityModal();
+      });
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 5. SEÇÃO INTERATIVA: CORES DAS LIXEIRAS                               */
+    /* --------------------------------------------------------------------- */
+    const binsData = {
+      azul: {
+        name: 'Lixeira Azul — Papel',
+        badge: 'bg-blue-100 text-blue-700',
+        examples: 'Cadernos usados, folhas de papel, caixas de papelão, jornais e revistas.',
+        tip: 'Mantenha os papéis secos e sem gordura! Evite amassar demais para facilitar a reciclagem.'
+      },
+      vermelho: {
+        name: 'Lixeira Vermelha — Plástico',
+        badge: 'bg-red-100 text-red-700',
+        examples: 'Garrafas PET, tampinhas, potes de iogurte, embalagens de limpeza e brinquedos quebrados.',
+        tip: 'Retire o excesso de líquido ou alimento antes de colocar na lixeira vermelha.'
+      },
+      verde: {
+        name: 'Lixeira Verde — Vidro',
+        badge: 'bg-green-100 text-green-700',
+        examples: 'Potes de geleia, garrafas de suco, frascos de conserva e copos de vidro.',
+        tip: 'Cuidado com cacos! Se algum vidro quebrar, peça sempre a um adulto para embalar com segurança.'
+      },
+      amarelo: {
+        name: 'Lixeira Amarela — Metal',
+        badge: 'bg-amber-100 text-amber-800',
+        examples: 'Latinhas de refrigerante, latas de milho ou achocolatado, tampas metálicas e papel alumínio limpo.',
+        tip: 'O alumínio pode ser reciclado infinitas vezes sem perder a qualidade!'
+      },
+      marrom: {
+        name: 'Lixeira Marrom — Orgânico',
+        badge: 'bg-amber-900/15 text-amber-900',
+        examples: 'Cascas de frutas, restos de legumes, folhas secas e sobras de comida.',
+        tip: 'Os resíduos orgânicos podem virar adubo natural (compostagem) para nutrir plantas e hortas!'
+      }
+    };
+
+    function selectBin(colorKey) {
+      const info = binsData[colorKey];
+      document.querySelectorAll('.bin-btn').forEach(btn => {
+        const active = btn.dataset.bin === colorKey;
+        btn.classList.toggle('opacity-85', !active);
+        btn.classList.toggle('ring-4', active);
+        btn.classList.toggle('ring-forest-950/20', active);
+        btn.classList.toggle('scale-[1.03]', active);
+      });
+
+      document.getElementById('binDetailCard').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-gray-100">
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-950">${info.name}</h3>
+          <span class="inline-block text-xs font-bold px-3 py-1 rounded-full ${info.badge} w-fit">Coleta Seletiva</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 text-sm">
+          <div>
+            <strong class="block text-xs uppercase tracking-wider text-leaf-600 mb-1">O que colocar aqui</strong>
+            <p class="text-slateink-600 leading-relaxed">${info.examples}</p>
+          </div>
+          <div class="bg-leaf-50 border border-leaf-100 rounded-xl p-4">
+            <strong class="block text-xs uppercase tracking-wider text-forest-950 mb-1">💡 Dica do Pequeno Reciclador</strong>
+            <p class="text-slateink-600 leading-relaxed">${info.tip}</p>
+          </div>
+        </div>
+      `;
+    }
+    selectBin('azul');
+
+    /* --------------------------------------------------------------------- */
+    /* 6. LÓGICA DO FORMULÁRIO DE CONSCIENTIZAÇÃO (GRUPO 10)                 */
+    /* --------------------------------------------------------------------- */
+    if (awarenessForm) {
+      awarenessForm.addEventListener('change', updateFormProgress);
+
+      awarenessForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {};
+        for (const q of formQuestions) {
+          const checked = awarenessForm.querySelector(`input[name="${q.key}"]:checked`);
+          if (!checked) {
+            showToast('Falta responder uma pergunta', `Por favor, responda: ${q.label}`);
+            return;
+          }
+          payload[q.key] = checked.value;
+        }
+
+        const submitBtn = document.getElementById('submitFormBtn');
+        const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Enviando...</span>';
+        }
+
+        // Backup local no localStorage
+        const storageKey = 'ciclo_casa_grupo10_respostas';
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        saved.push({ dataHora: new Date().toISOString(), ...payload });
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+
+        // Envio para Google Sheets via Apps Script (quando configurado)
+        if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes('COLE_AQUI')) {
+          try {
+            await fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+          } catch (err) {
+            console.error('Erro ao enviar para o Google Sheets:', err);
+          }
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+        }
+
+        // Renderiza resumo das respostas na tela de confirmação
+        const summaryList = document.getElementById('answersSummaryList');
+        if (summaryList) {
+          summaryList.innerHTML = formQuestions.map(q => `
+            <div class="p-3.5 rounded-xl bg-canvas-light border border-gray-100">
+              <span class="block text-xs text-slateink-600">${q.label}</span>
+              <strong class="block text-sm text-forest-950 mt-1">${payload[q.key]}</strong>
+            </div>
+          `).join('');
+        }
+
+        const questionsContainer = document.getElementById('formQuestionsContainer');
+        const resultView = document.getElementById('formResultView');
+        const progressBar = document.getElementById('formProgressBar');
+        if (questionsContainer) questionsContainer.classList.add('hidden');
+        if (resultView) resultView.classList.remove('hidden');
+        if (progressBar) progressBar.style.width = '100%';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        lucide.createIcons();
+      });
+    }
+
+    function resetAwarenessForm() {
+      if (awarenessForm) awarenessForm.reset();
+      updateFormProgress();
+      const resultView = document.getElementById('formResultView');
+      const questionsContainer = document.getElementById('formQuestionsContainer');
+      if (resultView) resultView.classList.add('hidden');
+      if (questionsContainer) questionsContainer.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
